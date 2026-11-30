@@ -13,15 +13,15 @@ During a cutscene, you can either play out regular biped controlled actions (Wal
 
 This guide will not go in detail how to animate; it's a valuable skill that you can teach yourself. After having created an animation, you have a variety of options of exporting it. (See [Animation Data](~general/source-data/animation-data))
 
-In the case of cinematic animations, you will need JMA. Export the file, and create a [Model Animation Graph](~model_animation_graph) tag that contains the specific animations for your bipeds. 
+In the case of cinematic animations, different animation types might work, this guide will work with JMM files. JMM does not move actors physically so they will return to their spot at the end of the animation. Export the file, and create a [Model Animation Graph](~model_animation_graph) tag that contains the specific animations for your bipeds. 
 
 In this example, we have three Marine (Two pilots and Sgt Johnson) animations that will play in sync.
 ![](blender.png "Our three actors. In blender, the JMS used was that of an ODST, but they all use the same armature.") These were pre-made. To create your own, follow [the guide here](~02b_animations_advanced).
 
-In this case, we have three JMA files; One for each character. Since they both make use of the same armature, they can be compiled into a single `model_animation_graph`.
+In this case, we have three JMM files; One for each character. Since they both make use of the same armature, they can be compiled into a single `model_animation_graph`.
 
 # In game
-In the H2 engine, animations are played and parented onto *anchor*. This allows proper world spacing inside the BSP geometry and where the animation needs to play out. There's a `cinematic_anchor` tag that's specific to this case, which is nothing more than an empty object without a render_model.
+In the H2 engine, cinematic animations are played and parented onto *anchor*. This allows proper world spacing inside the BSP geometry and where the animation needs to play out. There's a `cinematic_anchor` tag that's specific to this case, which is nothing more than an empty object without a render_model.
 
 Create the necessary bipeds and the anchor.
 
