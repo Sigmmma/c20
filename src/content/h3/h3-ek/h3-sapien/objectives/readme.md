@@ -146,14 +146,18 @@ name (string): The name of this task
 
 ## Areas
 
-With a task selected, you can cursor in the game window to available areas within the zone you have defined for this objective, and then select areas to be assigned to your current task. Ideally you won't ever need to touch these fields and flags manually as almost everything can be handled via the gamewindow and hotkeys.
+With a task selected, you can cursor in the **game window** to available areas within the zone you have defined for this objective, and then use your mouse + hotkeys to select areas to be assigned to your current task. 
 
-| Area type | Hotkey | Visual | Description
+Listed below are all possible traits for areas in a task. Ideally you won't ever need to touch these fields and flags manually as almost everything can be handled via using hotkeys when selecting the task.
+
+| Area type | Hotkey when Adding to a Task | Visual in Game Window | Description
 |-----------|--------|--------|-------
 | Normal | {% key "Click" /%} | White overlay | This area is marked as a normal area that AI will navigate to and fight from
-| Core | {% key "Shift+Click" /%} Again | Pink overlay | This area is marked for AI with the highest leadership within the squad, they will navigate to and fight from these firing points
+| Core | {% key "Shift+Click" /%} Again | Pink overlay | This area is marked for AI with the highest leadership within the task, they will navigate to and fight from these firing points
 | Search | {% key "Shift+Click" /%} | Green overlay | This area acts as an extended area AI can search within when looking for targets
 | Goal | {% key "Ctrl+Click" /%} | Pink border | This area is treated as a goal, AI will actively try to reach this area at all costs, this trait can be combined with any of the prior ones
+
+These traits have no hotkey assigned and are controlled in the properties window, `Zone` and `Area` are only if you want to manually add areas to a task or want to use areas from more than 1 zone, make sure to remove the `Zone` selection from this objective when doing this to avoid a crash.
 
 | Flags/fields | Data type | Description
 |-----------|--------|-------
