@@ -1556,7 +1556,7 @@ tool export-xenon-bitmap-pfm
 * output-path-prefix - ???
 
 # Faux Verbs
-These aren't super useful to know unless you want to run lightmapping manually, in which case refer to the [lightmapping guide](~#baking-lightmaps-faux)
+These aren't super useful to know unless you want to run lightmapping manually, in which case refer to the [lightmapping guide](#baking-lightmaps-faux)
 
 ## Faux build linear textures-with intensity from quadratic
 ???

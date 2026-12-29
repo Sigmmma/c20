@@ -316,7 +316,7 @@ The _alt text_ is provided between the `[]` and aids the reader in the case that
 
 The image _caption_ is provided after the filename and must be enclosed in quotes. If the caption itself contains a quote character you can escape it using `\"`. The caption should supplement or add context to the image but can be omitted. Technically, in standard Markdown this sets the `title` attribute but for C20 we use it for figure captions because information should not be hidden behind a hover title.
 
-If the filename ends with `.mp4`, e.g. `![](video.mp4)`, the figure will appear as a **video player** instead. The wiki's build automatically generates poster images from the first video frame (requires `ffmpeg` to be on your `PATH`, or set the environment variable `C20_NO_THUMBNAILS=true` to bypass).
+If the filename ends with `.mp4`, e.g. `![](video.mp4)`, the figure will appear as a **video player** instead.
 
 For more control, you can use the `figure` extension:
 

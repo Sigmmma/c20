@@ -87,9 +87,9 @@ However, as there was no centralized effort to maintain Bluestreak, later varian
 * ?
 * ?
 *
-This version includes the tab character speed increase of v1-0-3b, but lacks its configurable checksums (likely because it didn't work). Unlike the DeadHamster variant this "1-0-4" does not double the marker radius. It includes some attempts to make the code more readable and can be identified by an `aboutString` near the start of the script. The author is unknown, but it has been hosted in [Kornman's archive][korn104] since 2017.
+  This version includes the tab character speed increase of v1-0-3b, but lacks its configurable checksums (likely because it didn't work). Unlike the DeadHamster variant this "1-0-4" does not double the marker radius. It includes some attempts to make the code more readable and can be identified by an `aboutString` near the start of the script. The author is unknown, but it has been hosted in [Kornman's archive][korn104] since 2017.
 
-**This script is our recommendation if you plan to use Bluestreak still**.
+  **This script is our recommendation if you plan to use Bluestreak still**.
 ---
 * H1_Jms_Exporter_1.0.4.e
 * Sometime before 2014

@@ -48,7 +48,7 @@ You can optionally place a "direction point". This can be used to turn the Pelic
 
 # Setting up the flight script
 
-Dropship flight requires Command Scripts. (See [scripts](~)).
+Dropship flight requires Command Scripts. (See [scripts](~scripting)).
 
 Create the following script, making the point and squad names reflect your scenario.
 

@@ -78,6 +78,6 @@ Autoaim is determined by the weapon being held, as [weapon tags](~h3/tags/object
 ![Example image of H3 weapon tag autoaim fields](exampleaa.jpg "")
 
 ## Bipeds
-[Bipeds](~h1/tags/units/biped) are what autoaim is used on, for Combat Evolved this is represented by a pill shape over the biped in which projectiles will be dragged towards the pelvis and head nodes. Every game after insteads use render model markers (now becoming target markers), from these, spheres are created with strength and size data pulled from the [model](~h3/tags/object/model) tag, projectiles are magnetized towards these spheres. H2+ also allows certain target markers to be marked as headshottable, making projectiles that can headshot have priority towards these markers.
+[Bipeds](~h1/tags/object/unit/biped) are what autoaim is used on, for Combat Evolved this is represented by a pill shape over the biped in which projectiles will be dragged towards the pelvis and head nodes. Every game after insteads use render model markers (now becoming target markers), from these, spheres are created with strength and size data pulled from the [model](~h3/tags/model) tag, projectiles are magnetized towards these spheres. H2+ also allows certain target markers to be marked as headshottable, making projectiles that can headshot have priority towards these markers.
 
 ![Example image of H3 model tag targets](examplemt.jpg "")

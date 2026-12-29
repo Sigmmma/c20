@@ -35,7 +35,7 @@ After having selected all the necessary tags for your first combat scene, start 
 In the hierarchy window, expand until you see the `AI > Squads` folder. Click on `New Instance` to create a few new instances. We are going with one human squad and one covenant squad.
 As soon as you create and select a squad, the properties palette will update and you can alter any details of the squads.
 
-Note the team sections and select the correct teams for both of the squads. Be aware that any difference in teams marks opposing squads as enemies! To create common allegiances (Such as `covenant` and `prophet`) we will have to [script](~).
+Note the team sections and select the correct teams for both of the squads. Be aware that any difference in teams marks opposing squads as enemies! To create common allegiances (Such as `covenant` and `prophet`) we will have to [script](~scripting).
 
 ![](ai_team.png "There's a lot of teams to choose from; each team is opposing.")
 

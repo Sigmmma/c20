@@ -17,7 +17,7 @@ const buildOpts: BuildOpts = {
   baseUrl: buildConfig.baseUrl,
   contentDir: buildConfig.paths.srcContentBase,
   outputDir: buildConfig.paths.dist,
-  noThumbs: !!process.env.C20_NO_THUMBNAILS,
+  noThumbs: true,
 };
 
 export default function runServer(onDemand: boolean) {

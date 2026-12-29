@@ -1,27 +1,21 @@
 export default {
   field: {
-    en: "Field",
-    es: "Campo"
+    en: "Field"
   },
   type: {
-    en: "Type",
-    es: "Tipo"
+    en: "Type"
   },
   flag: {
-    en: "Flag",
-    es: "Bandera"
+    en: "Flag"
   },
   mask: {
-    en: "Mask",
-    es: "Máscara"
+    en: "Mask"
   },
   value: {
-    en: "Value",
-    es: "Valor"
+    en: "Value"
   },
   option: {
-    en: "Option",
-    es: "Opción"
+    en: "Option"
   },
   emptyStruct: {
     en: "This structure contains no additional fields."
@@ -30,8 +24,7 @@ export default {
     en: "See indexed location"
   },
   comments: {
-    en: "Comments",
-    es: "Comentarios"
+    en: "Comments"
   },
   offset: {
     en: "Offset (relative)",
@@ -107,5 +100,56 @@ export default {
   },
   meta_min: {
     en: "Min"
-  }
+  },
+  meta_post_compile: {
+    en: "Post-compile"
+  },
+  meta_tag_classes: {
+    en: "Tag classes"
+  },
+  meta_pre_compile: {
+    en: "Pre-compile"
+  },
+  meta_zero_on_index: {
+    en: "Zero on index"
+  },
+  meta_post_cache_deformat: {
+    en: "Post-cache deformat"
+  },
+  meta_unsafe_to_dedupe: {
+    en: "Unsafe to dedupe"
+  },
+  meta_index_of: {
+    en: "Index of"
+  },
+  meta_external_file_offset: {
+    en: "External file offset"
+  },
+  meta_compile_ignore: {
+    en: "Compile ignore"
+  },
+  meta_post_cache_parse: {
+    en: "Post-cache parse"
+  },
+  meta_runtime: {
+    en: "Runtime"
+  },
+  meta_ignore_cached: {
+    en: "Ignore cached"
+  },
+  meta_theoretical_max: {
+    en: "Theoretical max"
+  },
+  meta_drop_on_extract_h1a_expert_mode: {
+    en: "Drop on extract H1A expert mode"
+  },
+  meta_postprocess_hek_data: {
+    en: "Postprocess HEK data"
+  },
+  meta_drop_on_extract_hidden: {
+    en: "Drop on extract hidden"
+  },
+  meta_h1a_max_count: {
+    en: "H1A max count"
+  },
 };

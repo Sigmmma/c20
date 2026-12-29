@@ -28,7 +28,6 @@ if (typeof atob === 'undefined') {
 const COPY_FILES_PATTERN = /\.(jpg|jpeg|png|gif|ms|mp4|blend|zip)/;
 const VIDEO_FILES_PATTERN = /\.(mp4)/;
 const VIZ_RENDER_PATTERN = /\.(dot|neato|fdp|sfdp|twopi|circo)/;
-const noThumbs = process.env.C20_NO_THUMBNAILS == "true";
 
 export async function renderViz(vizSrc: string): Promise<string> {
   const viz = await Viz.instance();
@@ -38,7 +37,7 @@ export async function renderViz(vizSrc: string): Promise<string> {
   return svg;
 }
 
-async function processFile(srcPath: string, outputDir: string) {
+async function processFile(srcPath: string, outputDir: string, noThumbs: boolean) {
   const {ext, base, name} = path.parse(srcPath);
   //technically these could match directories too, but we'll ignore that since it's a stat check
   if (ext.match(COPY_FILES_PATTERN)) {
@@ -75,7 +74,7 @@ export default async function buildResources(pageIds: PageId[], buildOpts: Build
     await Promise.all(srcFiles.map(async (srcFileName) => {
       const srcPath = path.join(baseDir, srcFileName);
       const {name} = path.parse(srcPath);
-      processFile(srcPath, outputDir);
+      processFile(srcPath, outputDir, !!buildOpts.noThumbs);
     }));
   }));
 }
