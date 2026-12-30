@@ -1,4 +1,4 @@
 src/**/*.md -linguist-documentation
 src/**/*.md linguist-detectable
 src/**/*.yml linguist-detectable
-src/utility_scripts/** linguist-generated
+src/utility_scripts/first_edit_video/** linguist-generated
