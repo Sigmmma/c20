@@ -1,5 +1,6 @@
 ---
 title: Advanced AI encounters
+published: 2021-06-18
 keywords:
   - ai
   - encounter

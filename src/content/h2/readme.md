@@ -1,5 +1,6 @@
 ---
 title: Halo 2
+cover: cover.jpg
 stub: true
 keywords:
   - h2

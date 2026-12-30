@@ -1,5 +1,6 @@
 ---
 title: Rebuilding FMOD sound banks
+published: 2024-11-24
 about: guide
 keywords:
   - sounds

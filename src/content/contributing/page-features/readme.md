@@ -161,6 +161,7 @@ These features are only used for a few specific cases:
 * The [scale page](~scale) uses `{% unitConverter /%}`.
 * You can comment out some markdown by surrounding it with `{% comment %}..{% /comment %}`.
 * A list of child pages can be created with `{% childList /%}`.
+* The [homepage](/) lists guides with `{% guideList type="featured" /%}` and `{% guideList type="newest" limit=5 /%}`, and games with `{% gameCards games=["h1"] /%}`. Game cards use the image set by `cover` in the metadata of each game's page.
 
 [fences]: https://www.markdownguide.org/extended-syntax#syntax-highlighting
 [tables]: https://www.markdownguide.org/extended-syntax#tables

@@ -1,5 +1,7 @@
 ---
 title: H2 Cinematics
+published: 2026-11-09
+featured: true
 keywords:
   - animation
   - cinematics

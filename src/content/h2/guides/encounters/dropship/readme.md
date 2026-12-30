@@ -1,5 +1,6 @@
 ---
 title: Creating a drop off via dropship
+published: 2026-10-05
 keywords:
   - dropship
   - phantom

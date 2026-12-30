@@ -1,5 +1,6 @@
 ---
 title: H3 Object Importing Guide - File Directories
+published: 2022-05-11
 keywords:
   - modeling
   - exporter

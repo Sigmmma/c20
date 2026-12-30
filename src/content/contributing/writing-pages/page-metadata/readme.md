@@ -81,6 +81,13 @@ thanks:
   PersonName: Explaining how actors work
   "Person Name": Writing this guide
 
+# The date a guide was first published. New guides are listed on the homepage by
+# this date, so there's no need to change it when you update a guide.
+published: 2026-11-09
+
+# Adds a guide to the homepage's list of featured guides. Use this sparingly.
+featured: true
+
 # If provided, child pages of this one will be ordered as follows in the
 # navigation tree. Otherwise child pages are ordered alphabetically by their
 # slug (last part of their URL). Manually-ordered pages always appear first.

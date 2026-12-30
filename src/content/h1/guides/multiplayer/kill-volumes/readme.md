@@ -1,5 +1,6 @@
 ---
 title: Kill volumes
+published: 2020-09-07
 keywords:
   - scripting
   - scenario

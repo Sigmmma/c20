@@ -1,0 +1,38 @@
+@use "../../../assets/constants";
+
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  gap: var(--padding-md);
+  list-style: none;
+  padding: 0;
+  margin: var(--padding-md) 0;
+
+  .game-card {
+    display: flex;
+    gap: var(--padding-md);
+    align-items: center;
+    min-height: 7.5em;
+    padding: var(--padding-md);
+    background: var(--bg-overlay);
+    border: 1px solid var(--border-color);
+    border-radius: constants.$border-radius;
+
+    img {
+      width: 4.5em;
+      flex: none;
+      border-radius: 3px;
+    }
+
+    .game-title {
+      font-family: constants.$font-family-headers;
+      font-size: 1.3em;
+    }
+
+    p {
+      margin: 0.3em 0 0 0;
+      font-size: 0.9em;
+      color: var(--fg-faded);
+    }
+  }
+}

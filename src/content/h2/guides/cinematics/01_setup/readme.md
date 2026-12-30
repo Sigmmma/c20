@@ -1,5 +1,6 @@
 ---
 title: Setting up cinematic scenes
+published: 2026-11-09
 keywords:
   - animation
   - cinematics

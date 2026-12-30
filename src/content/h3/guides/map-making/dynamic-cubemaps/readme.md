@@ -1,5 +1,6 @@
 ---
 title: Halo 3 dynamic cubemaps guide
+published: 2023-06-29
 keywords:
   - cubemaps
   - halo 3 cubemaps

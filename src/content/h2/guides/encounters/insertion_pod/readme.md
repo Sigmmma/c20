@@ -1,5 +1,6 @@
 ---
 title: Using insertion pods
+published: 2026-10-24
 keywords:
   - droppod
   - insertion

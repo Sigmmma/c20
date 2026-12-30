@@ -1,5 +1,6 @@
 ---
 title: Halo 3
+cover: cover.jpg
 keywords:
   - h3
   - halo

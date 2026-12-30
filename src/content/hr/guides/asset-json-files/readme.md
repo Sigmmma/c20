@@ -1,5 +1,6 @@
 ---
 title: Reach JSON File Breakdown
+published: 2022-09-02
 keywords:
   - Reach
   - import

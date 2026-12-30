@@ -1,5 +1,6 @@
 ---
 title: Multiplayer design
+published: 2024-03-10
 icon: guide
 childOrder:
   - player-spawns

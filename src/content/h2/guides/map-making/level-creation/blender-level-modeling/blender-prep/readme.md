@@ -1,5 +1,6 @@
 ---
 title: H2 Blender level guide - Blender prep
+published: 2021-03-13
 keywords:
   - modeling
   - exporter

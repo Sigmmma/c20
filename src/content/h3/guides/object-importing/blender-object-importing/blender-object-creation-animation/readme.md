@@ -1,5 +1,6 @@
 ---
 title: H3 Object Importing Guide - Scenery Animation
+published: 2023-06-23
 keywords:
   - modeling
   - exporter
