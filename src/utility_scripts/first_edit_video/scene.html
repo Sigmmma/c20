@@ -1,0 +1,178 @@
+<!doctype html><meta charset="utf-8">
+<!-- Timeline for the "Your first edit" video. render.mjs calls setup() once, then seek(seconds) for every frame. -->
+<style>
+:root{--back:#0b1213;--glow:#12292c;--glow2:#143034;--text:#f0f6fc;--page:#0d1117;--win-line:#2b4a4e;--win-bar:#17282b;--win-dot:#3a5b60;--win-url:#0b1516;--sub:#a9c4c8;--dim:#010409b0;--gh-top:#010409;--line:#3d444d;--muted:#9198a1;--btn:#212830;--panel:#151b23;--info:#121d2f;--ok:#3fb950;--num:#6e7681;--shadow:#0009;--row:#ffffff0a;--strong:#fff}
+:root.light{--back:#d9e2e2;--glow:#f4f8f8;--glow2:#ffffff;--text:#1f2328;--page:#ffffff;--win-line:#b3c2c4;--win-bar:#cfdadb;--win-dot:#9fb2b5;--win-url:#ffffff;--sub:#45595c;--dim:#1f232866;--gh-top:#f6f8fa;--line:#d1d9e0;--muted:#59636e;--btn:#f6f8fa;--panel:#f6f8fa;--info:#ddf4ff;--ok:#1a7f37;--num:#818b98;--shadow:#0f2a2e40;--row:#0000000a;--strong:#062022}
+:root.still{--glow:#2b6a70;--back:#173a3e}:root.still.light{--glow:#a9c6c9;--back:#8fb0b4}
+.light .card img{filter:brightness(0)}
+@font-face{font-family:Conv;src:url(../../assets/ConvectionRegular.ttf)}
+*{box-sizing:border-box}
+body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--back);color:var(--text);font:17px/1.5 "Avenir","Helvetica",sans-serif}
+#stage{position:absolute;inset:0;background:radial-gradient(900px 500px at 50% 0,var(--glow),var(--back) 75%)}
+#win{position:absolute;left:60px;top:22px;width:1160px;height:574px;border-radius:12px;overflow:hidden;background:var(--page);border:1px solid var(--win-line);box-shadow:0 24px 60px var(--shadow)}
+#bar{height:44px;background:var(--win-bar);display:flex;align-items:center;padding:0 16px;gap:8px;position:relative;z-index:3}
+#bar i{width:12px;height:12px;border-radius:50%;background:var(--win-dot)}
+#url{margin-left:14px;flex:1;height:28px;border-radius:14px;background:var(--win-url);color:var(--sub);font-size:15px;line-height:28px;padding:0 16px;white-space:nowrap;overflow:hidden}
+#view{position:absolute;top:44px;left:0;width:1160px;height:530px;overflow:hidden}
+.scene{position:absolute;inset:0;transform-origin:0 0;opacity:0;background:var(--page)}
+.scene>img{width:1160px;display:block}
+#cap{position:absolute;left:60px;right:60px;top:612px;height:92px;display:flex;align-items:center;gap:20px}
+#num{width:56px;height:56px;border-radius:50%;background:#00cacb;color:#062022;font:30px/56px Conv;text-align:center;flex:none}
+#txt b{display:block;font:normal 32px/1.2 Conv;color:var(--strong)}
+#txt span{font-size:21px;color:var(--sub)}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:#00cacb}
+#cur{position:absolute;left:0;top:0;width:30px;height:30px;z-index:9;filter:drop-shadow(0 2px 3px #000a)}
+#rip{position:absolute;width:60px;height:60px;margin:-30px;border-radius:50%;border:4px solid #00cacb;z-index:8;opacity:0}
+.card{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 50% 40%,var(--glow2),var(--back) 75%);text-align:center}
+.card img{width:120px;margin-bottom:22px}
+.card h1{font:normal 68px/1.1 Conv;margin:0;color:var(--strong)}
+.card p{font-size:28px;color:var(--sub);margin:16px 0 0}
+/* GitHub-ish */
+.gh{font-family:-apple-system,"Helvetica",sans-serif;font-size:17px}
+.top{height:54px;background:var(--gh-top);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 24px;font-size:18px}
+.top b{font-weight:600}.mut{color:var(--muted)}
+.btn{display:inline-block;border-radius:6px;padding:7px 18px;font-weight:600;font-size:17px;background:var(--btn);border:1px solid var(--line);white-space:nowrap}
+.btn.g{background:#238636;border-color:#2ea043;color:#fff}
+.box{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.inp{background:var(--page);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:42px;white-space:pre-wrap}
+.inp.f{border-color:#1f6feb;box-shadow:0 0 0 1px #1f6feb}
+.mono{font-family:Menlo,monospace;font-size:15px;line-height:26px}
+.caret{display:inline-block;width:2px;height:1.15em;background:var(--strong);vertical-align:-3px;margin-right:-2px}
+.ln{display:flex}.ln>s{width:56px;flex:none;text-align:right;padding-right:18px;color:var(--num);text-decoration:none}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:6px 16px;font-weight:600;font-size:17px;color:#fff}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:17px;color:#062022}
+.cm{max-width:790px;display:flex;gap:16px;margin-top:16px}.cm .box{flex:1}.cm .hd{background:var(--panel);border-bottom:1px solid var(--line);padding:8px 16px;font-size:16px}.cm .bd{padding:12px 16px}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+<div id="stage">
+ <div id="win">
+  <div id="bar"><i></i><i></i><i></i><div id="url"></div></div>
+  <div id="view">
+   <div class="scene" id="typo"><img id="typoimg">
+     <div id="mark" style="position:absolute;left:534px;top:262px;width:28px;height:19px;border-bottom:3px solid #ff6b5e"></div>
+     <div id="edit" style="position:absolute;left:955.2px;top:59px;width:12.8px;height:12.8px"></div><div id="ring" style="position:absolute;left:946px;top:49.800px;width:31px;height:31px;border-radius:50%;border:2.500px solid #00cacb;box-shadow:0 0 0 4px #00cacb33"></div></div>
+   <div class="scene gh" id="fork">
+     <div class="top"><svg class="ic" viewBox="0 0 24 24"><use href="#gh"/></svg><span>Sigmmma / <b>c20</b></span></div>
+     <div style="text-align:center;padding-top:88px"><svg class="ic" style="width:52px;height:52px;color:var(--muted)" viewBox="0 0 24 24"><use href="#br"/></svg>
+      <div style="font-size:29px;font-weight:600;margin:14px 0 6px">You need to fork this repository to propose changes.</div>
+      <div class="mut" style="font-size:19px;margin:0 auto 26px;max-width:760px">Sorry, you’re not able to edit this repository directly. You need to fork it and propose your changes from there instead.</div>
+      <span class="btn g" id="forkb">Fork this repository</span></div></div>
+   <div class="scene gh" id="ed">
+     <div class="top"><svg class="ic" viewBox="0 0 24 24"><use href="#gh"/></svg><span>Sigmmma / <b>c20</b></span></div>
+     <div style="padding:18px 28px">
+      <div style="display:flex;align-items:center;margin-bottom:14px"><span class="mut">c20 / src / content / h1 / guides / vehicles /&nbsp;</span><b>readme.md</b><span style="flex:1"></span><span class="btn" style="margin-right:10px">Cancel changes</span><span class="btn g" id="commitb">Commit changes...</span></div>
+      <div class="box"><div style="background:var(--panel);border-bottom:1px solid var(--line);padding:8px 16px"><b>Edit</b><span class="mut" style="margin-left:22px">Preview</span></div>
+       <div class="mono" style="padding:10px 14px 10px 0" id="code"></div></div></div></div>
+   <div class="scene gh" id="dlg" style="background:none"><div style="position:absolute;inset:0;background:var(--dim)"></div>
+     <div class="box" style="position:absolute;left:300px;top:52px;width:560px;background:var(--panel);box-shadow:0 20px 50px #000">
+      <div style="padding:14px 22px;border-bottom:1px solid var(--line);font-weight:600;font-size:19px">Propose changes</div>
+      <div style="padding:18px 22px"><b>Commit message</b><div class="inp" id="msg" style="margin:8px 0 18px"></div><b>Extended description</b><div class="inp mut" style="margin-top:8px;height:92px">Add an optional extended description..</div></div>
+      <div style="padding:14px 22px;border-top:1px solid var(--line);text-align:right"><span class="btn" style="margin-right:10px">Cancel</span><span class="btn g" id="propb">Propose changes</span></div></div></div>
+   <div class="scene gh" id="cmp">
+     <div class="top"><svg class="ic" viewBox="0 0 24 24"><use href="#gh"/></svg><span>Sigmmma / <b>c20</b></span></div>
+     <div style="padding:20px 28px"><div style="font-size:26px;font-weight:600">Comparing changes</div>
+      <div class="box" style="padding:12px 16px;margin:14px 0;background:var(--panel);display:flex;align-items:center;gap:12px;font-size:16px"><span class="btn" style="font-size:15px;padding:4px 12px">base: master</span><span class="mut">←</span><span class="btn" style="font-size:15px;padding:4px 12px">your-name/c20</span><span class="btn" style="font-size:15px;padding:4px 12px">compare: patch-1</span><span style="color:var(--ok);font-weight:600">✓ Able to merge.</span></div>
+      <div class="box" style="padding:12px 16px;background:var(--info);border-color:#1f6feb66;display:flex;align-items:center"><span>Discuss and review the changes in this comparison with others.</span><span style="flex:1"></span><span class="btn g" id="cpr">Create pull request</span></div>
+      <div class="box" style="margin-top:18px"><div style="background:var(--panel);border-bottom:1px solid var(--line);padding:8px 16px;font-size:16px">src/content/h1/guides/vehicles/<b>readme.md</b></div>
+       <div class="mono"><div style="background:#f8514926;padding:5px 16px"><span style="color:#f85149">-</span> Vehicles can be made to drive up steep <span style="background:#f8514980">wals</span> by adjusting their [physics](~) tag:</div><div style="background:#2ea04326;padding:5px 16px"><span style="color:var(--ok)">+</span> Vehicles can be made to drive up steep <span style="background:#2ea04380">walls</span> by adjusting their [physics](~) tag:</div></div></div></div></div>
+   <div class="scene gh" id="form">
+     <div class="top"><svg class="ic" viewBox="0 0 24 24"><use href="#gh"/></svg><span>Sigmmma / <b>c20</b></span></div>
+     <div style="padding:20px 28px;max-width:900px;margin:0 auto"><div style="font-size:26px;font-weight:600;margin-bottom:14px">Open a pull request</div>
+      <b>Add a title</b><div class="inp" style="margin:8px 0 16px">Fix a typo on the vehicles page</div>
+      <b>Add a description</b><div class="inp" id="desc" style="margin:8px 0 18px;height:130px"></div>
+      <div style="display:flex;align-items:center"><span class="mut">☑ Allow edits by maintainers</span><span style="flex:1"></span><span class="btn g" id="send">Create pull request</span></div></div></div>
+   <div class="scene gh" id="pr">
+     <div class="top"><svg class="ic" viewBox="0 0 24 24"><use href="#gh"/></svg><span>Sigmmma / <b>c20</b></span></div>
+     <div style="padding:20px 28px"><div style="font-size:28px;font-weight:600;margin-bottom:12px">Fix a typo on the vehicles page</div>
+      <span class="badge" id="open" style="background:#238636"><svg class="ic" viewBox="0 0 24 24"><use href="#pull"/></svg>Open</span><span class="badge" id="merged" style="background:#8957e5;position:absolute;left:28px"><svg class="ic" viewBox="0 0 24 24"><use href="#mrg"/></svg>Merged</span>
+      <div class="cm"><span class="av" style="background:#7ee0c0">you</span><div class="box"><div class="hd"><b>your-name</b> <span class="mut">commented</span></div><div class="bd">“wals” should be “walls”. Spotted it while reading the guide.</div></div></div>
+      <div class="cm" id="rev"><span class="av" style="background:#00cacb">c20</span><div class="box" style="border-color:#2ea043"><div class="hd"><b>c20 editor</b> <span style="color:var(--ok);font-weight:600">✓ approved these changes</span></div><div class="bd">Good spot, thanks!</div></div></div>
+      <div class="cm" id="mg" style="align-items:center"><span class="av" style="background:#8957e5;color:#fff"><svg class="ic" viewBox="0 0 24 24"><use href="#mrg"/></svg></span><span><b>c20 editor</b> <span class="mut">merged your change into</span> <b>master</b></span></div></div></div>
+   <div class="scene" id="live"><img id="fixedimg"><div id="ok" style="position:absolute;left:534px;top:261px;width:32px;height:20px;border-radius:4px;box-shadow:0 0 0 2px var(--ok);background:#2ea04333"></div></div>
+  </div>
+ </div>
+ <div id="cap"><div id="num"></div><div id="txt"><b></b><span></span></div></div>
+ <div id="prog"></div>
+ <div id="rip"></div>
+ <svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.8.9L16 22l-3 1.4-3.700-7.700L4 20z" fill="#fff" stroke="#000" stroke-width="1.300"/></svg>
+ <div class="card" id="intro"><img src="../../assets/librarian.png"><h1>Your first c20 edit</h1><p>From the edit button to a live change, all in your browser</p></div>
+ <div class="card" id="outro"><img src="../../assets/librarian.png"><h1>That’s it. Go fix something!</h1><p>Stuck? Ask in our Discord: discord.reclaimers.net</p></div>
+</div>
+<svg width="0" height="0"><defs>
+<g id="gh"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.870a3.370 3.370 0 0 0-.94-2.610c3.140-.35 6.440-1.540 6.440-7A5.440 5.440 0 0 0 20 4.770 5.070 5.070 0 0 0 19.910 1S18.730.65 16 2.480a13.380 13.380 0 0 0-7 0C6.270.65 5.090 1 5.090 1A5.070 5.070 0 0 0 5 4.770a5.440 5.440 0 0 0-1.500 3.780c0 5.420 3.300 6.610 6.440 7A3.370 3.370 0 0 0 9 18.130V22"/></g>
+<g id="br"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g>
+<g id="pull"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></g>
+<g id="mrg"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></g></defs></svg>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const tw=(t,a,b)=>ez((t-a)/(b-a)), lin=(t,a,b)=>cl((t-a)/(b-a));
+const DUR=window.DUR=50;
+// [scene, start, end, url]
+const SC=[['typo',2.6,10.2,'c20.reclaimers.net/h1/guides/vehicles'],['fork',10.2,14.8,'github.com/Sigmmma/c20/edit/master/…/vehicles/readme.md'],['ed',14.8,25.6,'github.com/Sigmmma/c20/edit/master/…/vehicles/readme.md'],['cmp',25.6,30.4,'github.com/Sigmmma/c20/compare/master...your-name:patch-1'],['form',30.4,36.6,'github.com/Sigmmma/c20/compare/master...your-name:patch-1'],['pr',36.6,43.2,'github.com/Sigmmma/c20/pull'],['live',43.2,47,'c20.reclaimers.net/h1/guides/vehicles']];
+const CAP=[[2.6,'?','Spotted a mistake?','You can fix it yourself, no installing needed'],[6.2,'1','Click the edit button','It’s next to the title of every page'],[10.2,'2','Fork the wiki','A fork is your own copy to edit. Sign in first if GitHub asks'],[14.8,'3','Make your change','Pages are just text, written in Markdown'],[19.6,'4','Commit and propose it','A few words on what you changed is plenty'],[25.6,'5','Check it over','Happy? Create a pull request'],[30.4,'6','Tell us about it','What you changed and how you know it’s right'],[36.6,'✓','An editor reviews it','They might ask a question first, then they’ll merge it'],[43.2,'✓','Your change is live','The wiki rebuilds itself once it’s merged']];
+// camera keys per scene: [t, zoom, focusX, focusY]
+const CAM={typo:[[3.2,1,580,265],[4.2,1.9,548,262],[6.2,1.9,548,262],[7.4,1.45,640,90]],
+ fork:[[11,1,580,265],[12.2,1.15,580,300]],
+ ed:[[15.2,1,0,0],[16.2,1.45,380,330],[18.7,1.45,380,330],[19.6,1,580,265]],
+ dlg:[[20.4,1,580,265],[21.4,1.15,580,240]],
+ cmp:[[26,1,580,265],[26.9,1.4,300,420],[28,1.4,300,420],[28.8,1,580,265]],form:[[30.6,1,580,265],[31.6,1.2,580,280]],pr:[[37,1,0,0],[38.2,1.35,300,260]],
+ live:[[43.6,1,580,265],[44.6,1.9,548,262]]};
+// cursor: [arrive time, element, click?]
+const CUR=[[2.6,'txt'],[4.6,'mark'],[8.6,'edit',9.5],[12.7,'forkb',13.9],[16.4,'word',16.6],[17.9,'word2'],[20.1,'commitb',20.4],[21.6,'msg',21.7],[24.4,'propb',25.0],[29.0,'cpr',29.8],[31.6,'desc',31.7],[35.4,'send',36.0],[38,'rest']];
+const LEAVE=.95;
+const CODE=['---','title: Vehicles','---','','# Wall-climbing vehicles',null,'','* The **ground friction** value must be sufficiently high (e.g. 0.4)…'];
+function type(s,t,a,b){return s.slice(0,Math.round(s.length*lin(t,a,b)))}
+const caret=(t,on)=>on&&(t%1<.6)?'<span class="caret"></span>':'';
+function cam(id,t){const k=CAM[id];let i=0;while(i<k.length-1&&t>k[i+1][0])i++;const a=k[i],b=k[Math.min(i+1,k.length-1)],e=b===a?0:tw(t,a[0],b[0]);
+ const z=a[1]+(b[1]-a[1])*e,fx=a[2]+(b[2]-a[2])*e,fy=a[3]+(b[3]-a[3])*e;
+ const x=cl(580-fx*z,1160-1160*z,0),y=cl(265-fy*z,530-530*z,0);$(id).style.transform=`translate(${x}px,${y}px) scale(${z})`}
+const ctr=id=>{if(id==='word2'){const r=$('word').getBoundingClientRect();return[r.right+90,r.bottom+80]}if(id==='rest')return[1130,560];if(id==='txt')return[900,520];const r=$(id).getBoundingClientRect();return id==='msg'||id==='desc'?[r.left+90,r.top+22]:id==='edit'?[r.right-1,r.bottom+1]:id==='mark'?[r.right+26,r.bottom+20]:[r.left+r.width/2,r.top+r.height/2]};
+// Loads the c20 screenshots and lines the highlights up with them (boxes are [x, y, width, height] in the 1450px wide page)
+window.setup=async({dir,bad,good,edit,theme})=>{
+ document.documentElement.className=theme;
+ const k=1160/1450,put=(id,[x,y,w,h],pad=0)=>Object.assign($(id).style,{left:x*k-pad+'px',top:y*k-pad+'px',width:w*k+pad*2+'px',height:h*k+pad*2+'px'});
+ put('mark',bad);put('ok',good,2);put('edit',edit);put('ring',edit,9);
+ seek.markWidth=bad[2]*k;
+ $('typoimg').src=`${dir}/typo-${theme}.png`;$('fixedimg').src=`${dir}/fixed-${theme}.png`;
+ await Promise.all([$('typoimg').decode(),$('fixedimg').decode(),document.fonts.load('20px Conv')]);
+};
+// A still of the browser window with the edit button highlighted, returns the height to crop to
+window.still=async()=>{
+ seek(9.3);$('typoimg').src=$('fixedimg').src;await $('typoimg').decode();
+ for(const id of ['mark','cap','prog'])$(id).style.display='none';
+ document.documentElement.classList.add('still');$('win').style.top='34px';$('win').style.height='350px';seek(9.3);
+ return 418;
+};
+window.seek=t=>{seek.t=t;
+ let on=SC[0];for(const s of SC)if(t>=s[1])on=s;
+ for(const s of SC){const v=s===on?1:(SC[SC.indexOf(on)-1]===s?1:0);$(s[0]).style.opacity=s===on?tw(t,s[1],s[1]+.35):v;$(s[0]).style.zIndex=s===on?2:1;cam(s[0],t)}
+ if(on[0]==='typo')$('typo').style.opacity=1;
+ $('url').textContent=on[3];
+ const d=tw(t,20.4,20.8)*(t<25.6);$('dlg').style.opacity=d;$('dlg').style.zIndex=2;$('dlg').style.visibility=d?'visible':'hidden';cam('dlg',t);
+ const w=t<17.1?'wals':t<17.350?'wal':'walls',editing=t>16.6&&t<19.4;
+ $('code').innerHTML=CODE.map((l,i)=>`<div class="ln"${i===5?' style="background:var(--row)"':''}><s>${i+1}</s><span>${l===null?`Vehicles can be made to drive up steep <span id="word" style="${editing||t<16.6?`background:${t<17.35?'#f8514955':'#2ea04366'};border-radius:3px`:''}">${t>=17.1&&t<17.35?'wal'+caret(0,1):t<17.1?'wal'+caret(t,editing)+'s':'wal'+'l'+caret(t,editing)+'s'}</span> by adjusting their [physics](~) tag:`:l.replace(/</g,'&lt;')||'&nbsp;'}</span></div>`).join('');
+ $('msg').innerHTML=type('Fix a typo on the vehicles page',t,21.9,23.5)+caret(t,t>21.7);$('msg').className='inp'+(t>21.7?' f':'');
+ $('desc').innerHTML=type('“wals” should be “walls”. Spotted it while reading the guide.',t,31.9,34.5)+caret(t,t>31.7);$('desc').className='inp'+(t>31.7?' f':'');
+ $('mark').style.opacity=t>4?1:0;$('mark').style.width=(seek.markWidth||28)*tw(t,4,4.500)+'px';
+ const pop=(id,a)=>{const e=tw(t,a,a+.5);$(id).style.opacity=e;$(id).style.transform=`translateY(${(1-e)*16}px)`};
+ pop('rev',38.4);pop('mg',40.6);$('merged').style.opacity=tw(t,40.6,41);
+ {const e=tw(t,7.2,7.8);$('ring').style.opacity=e;$('ring').style.transform=`scale(${1.8-.8*e+.06*Math.sin(t*6)})`}
+ $('ok').style.opacity=tw(t,44.6,45);
+ // caption
+ let c=CAP[0];for(const x of CAP)if(t>=x[0])c=x;const ce=tw(t,c[0],c[0]+.45);
+ $('num').textContent=c[1];$('txt').children[0].textContent=c[2];$('txt').children[1].textContent=c[3];$('cap').style.opacity=ce;$('cap').style.transform=`translateY(${(1-ce)*10}px)`;
+ $('prog').style.width=100*t/DUR+'%';
+ // cursor
+ let i=0;while(i<CUR.length-1&&t>CUR[i+1][0]-LEAVE)i++;
+ const to=ctr(CUR[i][1]),fr=i?ctr(CUR[i-1][1]):to,e=i?tw(t,CUR[i][0]-LEAVE,CUR[i][0]):1;
+ const x=fr[0]+(to[0]-fr[0])*e,y=fr[1]+(to[1]-fr[1])*e;
+ let click=null;for(const k of CUR)if(k[2]&&t>=k[2]&&t<k[2]+.5)click=k;
+ $('cur').style.transform=`translate(${x-5}px,${y-3}px) scale(${click&&t<click[2]+.15?.82:1})`;
+ $('cur').style.opacity=t>38.5?1-tw(t,38.5,39):1;
+ if(click){const p=(t-click[2])/.5;$('rip').style.cssText=`left:${x}px;top:${y}px;opacity:${1-p};transform:scale(${.3+p})`}else $('rip').style.opacity=0;
+ $('intro').style.opacity=1-tw(t,2.2,2.7);$('intro').style.visibility=t>2.7?'hidden':'visible';
+ $('outro').style.opacity=tw(t,46.8,47.3);
+};
+seek(0);
+</script>

@@ -31,3 +31,8 @@
   background-blend-mode: exclusion;
   background-position: center;
 }
+
+html:not([data-theme="light"]) .light-only,
+html[data-theme="light"] .dark-only {
+  display: none;
+}
