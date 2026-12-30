@@ -1,5 +1,6 @@
 ---
 title: H3 shader compiling
+published: 2022-03-04
 keywords:
   - shaders
   - templates

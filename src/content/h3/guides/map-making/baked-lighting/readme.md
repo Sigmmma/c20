@@ -1,5 +1,6 @@
 ---
 title: H3 Blender level guide - Light baking
+published: 2024-10-16
 about: guide
 keywords:
   - light

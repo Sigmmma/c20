@@ -1,5 +1,6 @@
 ---
 title: Sidecar Import Process
+published: 2022-09-02
 keywords:
   - Reach
   - sidecar

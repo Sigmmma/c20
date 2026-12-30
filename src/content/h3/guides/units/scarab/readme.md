@@ -1,5 +1,6 @@
 ---
 title: Scarab usage
+published: 2024-10-21
 about: guide
 img: gnr.jpg
 keywords:

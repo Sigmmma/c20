@@ -1,5 +1,7 @@
 ---
 title: H2 General AI guide
+published: 2026-10-05
+featured: true
 keywords:
   - ai
   - encounter

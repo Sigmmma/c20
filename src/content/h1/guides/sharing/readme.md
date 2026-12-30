@@ -1,5 +1,6 @@
 ---
 title: Sharing mods
+published: 2024-02-04
 ---
 Ready to share your mod with others? Most map files are self-contained and can be shared freely. Maps which rely on custom [resource maps](~maps#resource-maps) need to be distributed with those resource maps too.
 

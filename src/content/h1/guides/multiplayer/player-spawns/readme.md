@@ -1,5 +1,6 @@
 ---
 title: Player spawns
+published: 2024-03-29
 thanks:
   stunt_man: Spawn system and balancing guide
 ---

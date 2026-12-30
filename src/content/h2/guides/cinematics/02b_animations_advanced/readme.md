@@ -1,5 +1,6 @@
 ---
 title: Creating custom animations
+published: 2026-11-09
 keywords:
   - animation
   - cinematics

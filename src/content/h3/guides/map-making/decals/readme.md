@@ -1,5 +1,6 @@
 ---
 title: Halo 3 decal placement guide
+published: 2024-10-19
 about: guide
 keywords:
   - decal

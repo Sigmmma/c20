@@ -1,5 +1,6 @@
 ---
 title: Reflection cubemaps
+published: 2024-09-25
 about: guide
 img: reflections.jpg
 caption: A custom cubemap on this ice shader reflects the scene above. This cubemap is higher resolution than you would usually want.

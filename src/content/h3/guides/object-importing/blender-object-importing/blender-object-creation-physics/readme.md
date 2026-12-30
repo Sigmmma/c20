@@ -1,5 +1,6 @@
 ---
 title: H3 Object Importing Guide - Physics
+published: 2023-01-24
 keywords:
   - modeling
   - exporter
