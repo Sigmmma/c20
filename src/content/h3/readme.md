@@ -1,6 +1,6 @@
 ---
 title: Halo 3
-cover: cover.jpg
+banner: banner.webp
 keywords:
   - h3
   - halo

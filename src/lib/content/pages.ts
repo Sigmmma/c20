@@ -1,7 +1,7 @@
 import * as R from "ramda";
 import {commonLength} from "../utils/strings";
 import {filterMapArray, filterMapObject} from "../utils/objects";
-import {IconName} from "../components/Icon/names";
+import {iconNames, IconName} from "../components/Icon/names";
 import {Node} from "@markdoc/markdoc";
 import {MdSrc} from "../markdown/markdown";
 
@@ -22,6 +22,8 @@ export type PageFrontMatter = {
   published?: Date;
   featured?: boolean;
   cover?: string;
+  banner?: string;
+  summary?: string;
 };
 
 export type ParsedPage = {
@@ -35,6 +37,9 @@ export type PageInfo = {
   published?: string;
   featured?: boolean;
   cover?: string;
+  banner?: string;
+  summary?: string;
+  icon?: IconName;
   children?: PageId[];
 };
 
@@ -117,6 +122,9 @@ export function buildPageIndex(parsedPages: Record<PageId, ParsedPage>): Record<
         published: parsedPage.front.published && new Date(parsedPage.front.published).toISOString().slice(0, 10),
         featured: parsedPage.front.featured,
         cover: parsedPage.front.cover,
+        banner: parsedPage.front.banner,
+        summary: parsedPage.front.summary,
+        icon: iconNames.find(name => name == parsedPage.front.icon),
         children: getPageChildren(parsedPages, pageId),
       };
     }

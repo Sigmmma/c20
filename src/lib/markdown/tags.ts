@@ -254,6 +254,15 @@ const tags: Record<string, Schema> = {
       },
     }
   },
+  childCards: {
+    render: "ChildCards",
+    selfClosing: true,
+    attributes: {
+      startHere: {
+        type: Boolean,
+      },
+    }
+  },
   guideList: {
     render: "GuideList",
     selfClosing: true,

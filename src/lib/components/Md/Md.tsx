@@ -19,6 +19,7 @@ import ChildList from "../ChildList/ChildList";
 import Tabs from "../Tabs/Tabs";
 import InfoBox from "../InfoBox/InfoBox";
 import GameCards from "../GameCards/GameCards";
+import ChildCards from "../ChildCards/ChildCards";
 import GuideList from "../GuideList/GuideList";
 
 //preact works as a ReactShape
@@ -68,6 +69,7 @@ export default function Md(props: MdProps) {
     InfoBox,
     GameCards,
     GuideList,
+    ChildCards,
     Hidden: () => null,
   };
 

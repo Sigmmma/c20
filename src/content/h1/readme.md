@@ -1,6 +1,6 @@
 ---
 title: Halo 1
-cover: cover.jpg
+banner: banner.webp
 keywords:
   - h1
   - halo

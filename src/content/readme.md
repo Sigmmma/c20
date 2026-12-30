@@ -32,7 +32,7 @@ The [general information](~general) section covers tools and concepts which are 
 **This website is always a work in progress!** Plenty of our pages are incomplete, so if you spot a mistake or know something we don't, please [contribute](~contributing). [Your first edit](~contributing/first-edit) only takes a few minutes. You can also [chat with us on Discord](DISCORD_URL).
 
 # About c20
-{% figure src="343.jpg" %}
+{% figure src="343.webp" %}
 "This installation's research facilities are most impressive! Perhaps we'll have time to see them later."
 {% /figure %}
 

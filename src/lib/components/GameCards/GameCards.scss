@@ -1,38 +1,138 @@
 @use "../../../assets/constants";
 
 .game-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
-  gap: var(--padding-md);
-  list-style: none;
-  padding: 0;
   margin: var(--padding-md) 0;
 
-  .game-card {
-    display: flex;
+  ul {
+    display: grid;
     gap: var(--padding-md);
-    align-items: center;
-    min-height: 7.5em;
-    padding: var(--padding-md);
-    background: var(--bg-overlay);
-    border: 1px solid var(--border-color);
-    border-radius: constants.$border-radius;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .game-title {
+    font-family: constants.$font-family-headers;
+    line-height: 1.2;
+  }
+
+  .large {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: var(--padding-md);
+
+    li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 13em;
+      padding: var(--padding-md);
+      border-radius: constants.$border-radius;
+      overflow: hidden;
+      background: constants.$bg-dark;
+
+      //keeps the text readable on top of the image
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 35%, rgba(constants.$bg-dark, 0.92) 85%);
+        pointer-events: none;
+      }
+
+      &:hover img {
+        transform: scale(1.04);
+      }
+    }
 
     img {
-      width: 4.5em;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+      transition: transform constants.$transition-time;
+    }
+
+    //the text is always on a dark image, so these colours don't change with the theme
+    .game-title {
+      z-index: 1;
+      font-size: 1.6em;
+      color: #fff;
+
+      //makes the whole card clickable, with the other links sitting above it
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    .game-links {
+      z-index: 2;
+      align-self: flex-start;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1em;
+      margin-top: 0.3em;
+      font-size: 0.95em;
+
+      a {
+        color: #7fe3ea;
+      }
+    }
+  }
+
+  .small {
+    grid-template-columns: repeat(4, 1fr);
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.7em;
+      height: 100%;
+      padding: var(--padding-sm);
+      color: var(--fg);
+      background: var(--bg-overlay);
+      border: 1px solid var(--border-color);
+      border-radius: constants.$border-radius;
+      transition: border-color constants.$transition-time-interactive;
+
+      &:hover {
+        border-color: var(--fg-link);
+        text-decoration: none;
+      }
+    }
+
+    img, .no-cover {
       flex: none;
+      width: 2.4em;
+      height: 3em;
+      object-fit: cover;
       border-radius: 3px;
     }
 
-    .game-title {
-      font-family: constants.$font-family-headers;
-      font-size: 1.3em;
+    .no-cover {
+      background: center / 70% no-repeat url("/assets/librarian.png"), constants.$bg-dark;
     }
+  }
 
-    p {
-      margin: 0.3em 0 0 0;
-      font-size: 0.9em;
-      color: var(--fg-faded);
+  @include constants.mobile {
+    .large {
+      grid-template-columns: 1fr;
+      li {
+        min-height: 9em;
+      }
+    }
+    .small {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .large li:hover img {
+      transform: none;
     }
   }
 }

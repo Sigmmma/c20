@@ -1,5 +1,7 @@
 ---
 title: Shared game systems
+icon: layers
+summary: Concepts and systems which work the same way in several games.
 keywords:
   - boolean
   - real

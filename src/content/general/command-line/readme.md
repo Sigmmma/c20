@@ -1,5 +1,7 @@
 ---
 title: Command-line basics
+icon: chevrons-right
+summary: How to use Tool and other programs which only run in a command prompt.
 img: cmd.jpg
 caption: cmd.exe on Windows 7
 keywords:

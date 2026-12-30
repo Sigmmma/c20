@@ -1,6 +1,6 @@
 ---
 title: Halo Reach
-cover: cover.jpg
+cover: cover.webp
 keywords:
   - hr
   - halo

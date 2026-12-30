@@ -1,6 +1,6 @@
 ---
 title: Halo 2
-cover: cover.jpg
+banner: banner.webp
 stub: true
 keywords:
   - h2

@@ -1,5 +1,7 @@
 ---
 title: Community tools
+icon: users
+summary: Tools made by modders which fill gaps in the official ones.
 childOrder:
   - halo-asset-blender-development-toolset
   - foundry

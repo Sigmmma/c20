@@ -83,6 +83,7 @@ function checkPage(file: string) {
   if (!front?.title) add("error", "The page needs a 'title' in its metadata");
   checkMedia(front?.img);
   checkMedia(front?.cover);
+  checkMedia(front?.banner);
 
   let lastHeading = 0;
   for (const node of walkContent(ast)) {

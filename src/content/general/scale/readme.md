@@ -1,5 +1,7 @@
 ---
 title: Scale and unit conversions
+icon: maximize
+summary: World units, JMS units, and a converter for sizing your assets.
 redirects:
   - /h1/guides/scale
 ---

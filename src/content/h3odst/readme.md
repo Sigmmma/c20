@@ -1,6 +1,6 @@
 ---
 title: Halo 3 ODST
-cover: cover.jpg
+cover: cover.webp
 keywords:
   - h3odst
   - halo

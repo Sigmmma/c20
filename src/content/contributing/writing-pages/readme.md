@@ -120,6 +120,11 @@ published: 2026-11-09
 # Adds a guide to the homepage's list of featured guides. Use this sparingly.
 featured: true
 
+# A short description and icon for this page, shown where its parent page lists
+# its child pages as cards. Icons are from https://feathericons.com.
+summary: How to create a biped from scratch.
+icon: user
+
 # If provided, child pages of this one will be ordered as follows in the
 # navigation tree. Otherwise child pages are ordered alphabetically by their
 # slug (last part of their URL). Manually-ordered pages always appear first.

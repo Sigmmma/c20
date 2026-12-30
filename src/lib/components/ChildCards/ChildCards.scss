@@ -1,0 +1,94 @@
+@use "../../../assets/constants";
+
+.child-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  gap: var(--padding-md);
+  list-style: none;
+  padding: 0;
+  margin: var(--padding-md) 0;
+
+  a {
+    display: flex;
+    gap: 0.9em;
+    height: 100%;
+    padding: var(--padding-md);
+    color: var(--fg);
+    background: var(--bg-overlay);
+    border: 1px solid var(--border-color);
+    border-radius: constants.$border-radius;
+    transition: border-color constants.$transition-time-interactive, transform constants.$transition-time-interactive;
+
+    &:hover {
+      border-color: var(--fg-link);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+  }
+
+  .card-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: constants.$border-radius;
+    color: var(--fg-link);
+    background: var(--bg-inset);
+  }
+
+  .card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+  }
+
+  .card-title {
+    font-family: constants.$font-family-headers;
+    font-size: 1.15em;
+    line-height: 1.2;
+    color: var(--fg-link);
+  }
+
+  .card-summary {
+    font-size: 0.85em;
+    line-height: 1.4;
+  }
+
+  .start-here {
+    grid-column: 1 / -1;
+
+    a {
+      align-items: center;
+      padding: calc(var(--padding-md) * 1.5);
+      background: linear-gradient(100deg, rgba(constants.$logo-color, 0.28), rgba(constants.$logo-color, 0.04)), var(--bg-overlay);
+      border-color: rgba(constants.$logo-color, 0.5);
+    }
+
+    .card-icon {
+      font-size: 1.4em;
+    }
+
+    .card-title {
+      font-size: 1.5em;
+      color: var(--fg-strong);
+    }
+
+    .card-summary {
+      font-size: 1em;
+    }
+
+    .card-label {
+      font-size: 0.75em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a, a:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+}

@@ -1,5 +1,7 @@
 ---
 title: Art tools
+icon: image
+summary: Software for creating models, textures, and animations, including free options.
 childOrder:
   - blender
   - 3dsmax

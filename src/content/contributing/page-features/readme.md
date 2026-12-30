@@ -35,10 +35,10 @@ Don't overuse alerts. If something's important, consider prioritizing that infor
 Images (.jpg, .png, and .webp) and videos (.mp4) can be placed in a page folder and used from its `readme.md`. We prefer .jpg with about 80-90% quality, but .png can be used if lossless images are needed. Any standard markdown image will be rendered as a clickable figure:
 
 ```md
-![343 Guilty Spark floating in The Library](343.jpg "We must continue. This way please.")
+![343 Guilty Spark floating in The Library](343.webp "We must continue. This way please.")
 ```
 
-![343 Guilty Spark floating in The Library](/343.jpg "We must continue. This way please.")
+![343 Guilty Spark floating in The Library](/343.webp "We must continue. This way please.")
 
 The _alt text_ is provided between the `[]` and aids the reader in the case that images _don't_ load or is using assistive technologies. You can omit it when failure to see the image does not detract from the reader's ability to understand the article, such as when the information is repeated in the image caption or a paragraph. Alt text must be plain text (not Markdown)
 
@@ -160,8 +160,8 @@ These features are only used for a few specific cases:
 * Create a block of color with a hex code using `{% color "#FF56B9" /%}`. [Used here](~hard-coded-data#multiplayer-armor-colors).
 * The [scale page](~scale) uses `{% unitConverter /%}`.
 * You can comment out some markdown by surrounding it with `{% comment %}..{% /comment %}`.
-* A list of child pages can be created with `{% childList /%}`.
-* The [homepage](/) lists guides with `{% guideList type="featured" /%}` and `{% guideList type="newest" limit=5 /%}`, and games with `{% gameCards games=["h1"] /%}`. Game cards use the image set by `cover` in the metadata of each game's page.
+* A list of child pages can be created with `{% childList /%}`, or `{% childCards /%}` to show each page's `icon` and `summary` from its metadata.
+* The [homepage](/) lists guides with `{% guideList type="featured" /%}` and `{% guideList type="newest" limit=5 /%}`, and games with `{% gameCards games=["h1"] /%}`. Games with a `banner` image in their page's metadata get a large card, and the rest get a small one with their `cover` image.
 
 [fences]: https://www.markdownguide.org/extended-syntax#syntax-highlighting
 [tables]: https://www.markdownguide.org/extended-syntax#tables

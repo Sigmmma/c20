@@ -1,5 +1,7 @@
 ---
 title: Scripting basics
+icon: code
+summary: The basics of HaloScript, used for missions and encounters.
 keywords:
   - hsc
   - scripts
