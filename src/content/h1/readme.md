@@ -1,5 +1,6 @@
 ---
 title: Halo 1
+banner: banner.webp
 keywords:
   - h1
   - halo

@@ -1,5 +1,6 @@
 ---
 title: Halo 3 pseudo-PBR shader guide
+published: 2022-05-24
 keywords:
   - halo 3 pbr
   - pbr

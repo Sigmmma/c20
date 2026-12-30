@@ -1,5 +1,6 @@
 ---
 title: Halo 3
+banner: banner.webp
 keywords:
   - h3
   - halo

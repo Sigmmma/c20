@@ -1,5 +1,6 @@
 ---
 title: Skybox creation
+published: 2021-10-13
 about: guide
 img: dome_done.jpg
 caption: A preview of the sky we will create.

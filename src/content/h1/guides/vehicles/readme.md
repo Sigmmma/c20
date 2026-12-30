@@ -1,5 +1,6 @@
 ---
 title: Vehicles
+published: 2024-03-01
 icon: guide
 keywords:
   - tutorials

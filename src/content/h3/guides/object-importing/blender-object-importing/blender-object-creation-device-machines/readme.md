@@ -1,5 +1,6 @@
 ---
 title: H3 Object Importing Guide - Device Machines
+published: 2023-06-28
 keywords:
   - modeling
   - exporter

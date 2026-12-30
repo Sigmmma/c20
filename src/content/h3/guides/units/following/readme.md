@@ -1,5 +1,6 @@
 ---
 title: AI following guide
+published: 2026-04-20
 about: guide
 img: followme.jpg
 caption: Go! Go! Go!

@@ -1,5 +1,6 @@
 ---
 title: H3 Object Importing Guide - Materials
+published: 2022-05-14
 keywords:
   - modeling
   - exporter

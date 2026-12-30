@@ -1,5 +1,6 @@
 ---
 title: Basic AI encounters
+published: 2026-10-05
 keywords:
   - ai
   - encounter

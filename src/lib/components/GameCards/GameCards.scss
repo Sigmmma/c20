@@ -1,0 +1,104 @@
+@use "../../../assets/constants";
+
+.game-cards {
+  margin-bottom: var(--padding-md);
+
+  ul {
+    display: grid;
+    gap: var(--padding-md);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .game-title {
+    font-family: constants.$font-family-headers;
+  }
+
+  .large {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: var(--padding-md);
+
+    @include constants.mobile {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 13em;
+      overflow: hidden;
+
+      @include constants.mobile {
+        min-height: 9em;
+      }
+
+      //darken the image so the text is readable
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 35%, constants.$bg-dark 90%);
+      }
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    //these are always on top of a dark image, so they don't use the theme's colours
+    .game-title {
+      z-index: 1;
+      font-size: 1.6em;
+      color: constants.$fg-strong-dark;
+
+      //make the whole card clickable
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    .game-links {
+      z-index: 2;
+      display: flex;
+      gap: var(--padding-md);
+      align-self: flex-start;
+
+      a {
+        color: constants.$logo-color;
+      }
+    }
+  }
+
+  .small {
+    grid-template-columns: repeat(4, 1fr);
+
+    @include constants.mobile {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: var(--padding-sm);
+      height: 100%;
+      padding: var(--padding-sm);
+      color: var(--fg);
+    }
+
+    img {
+      width: 2.4em;
+      height: 3em;
+      object-fit: contain;
+    }
+  }
+}

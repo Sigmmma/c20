@@ -12,6 +12,9 @@ const localizations = {
   siteName: {
     en: "The Reclaimers Library",
   },
+  home: {
+    en: "Home",
+  },
   toc: {
     en: "Page contents",
   },
@@ -78,7 +81,7 @@ export default function Nav(props: NavProps) {
         />
       </div>
       <div className="nav-tree">
-        {props.pageIndex && renderPageTree(props.pageId, "/", props.pageIndex, expandedPages, toggle)}
+        {props.pageIndex && renderPageTree(props.pageId, "/", props.pageIndex, expandedPages, toggle, localize("home"))}
         <hr/>
         <div className="item-link">
           <a href={DISCORD_URL} target="_blank"><Icon name="message-circle"/>{localize("discord")}</a>
@@ -88,10 +91,17 @@ export default function Nav(props: NavProps) {
   );
 }
 
-function renderPageTree(currPageId: PageId, rootPageId: PageId, pageIndex: PageIndex, expandedPages: Record<PageId, boolean>, toggle: (pageId: PageId) => void) {
+function renderPageTree(currPageId: PageId, rootPageId: PageId, pageIndex: PageIndex, expandedPages: Record<PageId, boolean>, toggle: (pageId: PageId) => void, homeTitle?: string) {
   const rootPageInfo = pageIndex[rootPageId];
   return (
     <ol>
+      {homeTitle &&
+        <li className={joinClasses("top-level", currPageId == "/" ? "active" : undefined)}>
+          <div className="nav-tree-label">
+            <a className="item-link" href="/" aria-current={currPageId == "/" ? "location" : undefined}>{homeTitle}</a>
+          </div>
+        </li>
+      }
       {rootPageInfo.children?.map((childPageId) => {
         const childPageInfo = pageIndex[childPageId];
         const isTopLevel = childPageId.lastIndexOf("/") == 0;

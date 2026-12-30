@@ -1,5 +1,6 @@
 ---
 title: My first box level
+published: 2021-03-13
 about: guide
 img: preview.jpg
 caption: A preview of the resulting level. Just you, the ground, and endless possibilities!

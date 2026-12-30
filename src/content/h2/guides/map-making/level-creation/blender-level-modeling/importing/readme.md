@@ -1,5 +1,6 @@
 ---
 title: H2 Blender level guide - Importing
+published: 2026-06-07
 keywords:
   - modeling
   - importer

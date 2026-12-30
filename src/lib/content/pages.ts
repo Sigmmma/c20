@@ -19,6 +19,10 @@ export type PageFrontMatter = {
   stub?: boolean;
   redirects?: PageId[];
   childOrder?: string[];
+  published?: Date;
+  featured?: boolean;
+  cover?: string;
+  banner?: string;
 };
 
 export type ParsedPage = {
@@ -29,6 +33,10 @@ export type ParsedPage = {
 export type PageInfo = {
   title: string;
   stub?: boolean;
+  published?: string;
+  featured?: boolean;
+  cover?: string;
+  banner?: string;
   children?: PageId[];
 };
 
@@ -108,8 +116,25 @@ export function buildPageIndex(parsedPages: Record<PageId, ParsedPage>): Record<
       return {
         title: parsedPage.front.title ?? logicalPathTail ?? "untitled",
         stub: parsedPage.front.stub,
+        published: parsedPage.front.published && new Date(parsedPage.front.published).toISOString().slice(0, 10),
+        featured: parsedPage.front.featured,
+        cover: parsedPage.front.cover,
+        banner: parsedPage.front.banner,
         children: getPageChildren(parsedPages, pageId),
       };
+    }
+  });
+}
+
+export function getDescendants(pageIndex: PageIndex, pageId: PageId): PageId[] {
+  return Object.keys(pageIndex).filter(id => id.startsWith(`${pageId}/`));
+}
+
+//without a published date, a guide would silently be missing from the homepage's list of new guides
+export function warnUnpublishedGuides(pageIndex: PageIndex) {
+  Object.entries(pageIndex).forEach(([pageId, page]) => {
+    if (/^\/[^/]+\/guides\/./.test(pageId) && !page.stub && !page.published) {
+      console.warn(`Guide '${pageId}' needs a 'published' date in its metadata`);
     }
   });
 }

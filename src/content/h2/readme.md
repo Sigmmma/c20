@@ -1,5 +1,6 @@
 ---
 title: Halo 2
+banner: banner.webp
 stub: true
 keywords:
   - h2
