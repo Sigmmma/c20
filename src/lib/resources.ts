@@ -25,7 +25,7 @@ if (typeof atob === 'undefined') {
   };
 }
 
-const COPY_FILES_PATTERN = /\.(jpg|jpeg|png|gif|ms|mp4|blend|zip)/;
+const COPY_FILES_PATTERN = /\.(jpg|jpeg|png|webp|gif|ms|mp4|blend|zip)/;
 const VIDEO_FILES_PATTERN = /\.(mp4)/;
 const VIZ_RENDER_PATTERN = /\.(dot|neato|fdp|sfdp|twopi|circo)/;
 
