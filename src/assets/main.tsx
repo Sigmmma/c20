@@ -83,6 +83,10 @@ function handleThemeSelected(theme: string) {
   const syntaxCssLink = document.getElementById("syntax") as HTMLLinkElement;
   syntaxCssLink.href = themeConfig!.syntax;
   window.localStorage.setItem("theme", theme);
+  //the playing video may have just been swapped for the other theme's version
+  document.querySelectorAll("video.dark-only, video.light-only").forEach(video => {
+    if (video instanceof HTMLVideoElement) video.pause();
+  });
 }
 handleThemeSelected(savedTheme);
 
