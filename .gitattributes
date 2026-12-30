@@ -1,3 +1,7 @@
 src/**/*.md -linguist-documentation
 src/**/*.md linguist-detectable
 src/**/*.yml linguist-detectable
+src/utility_scripts/first_edit_video/** linguist-generated
+src/data/hs_docs/** linguist-generated
+src/lib/components/Icon/names.ts linguist-generated
+package-lock.json linguist-generated
