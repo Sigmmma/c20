@@ -1,5 +1,7 @@
 ---
 title: Getting help
+icon: life-buoy
+summary: How to troubleshoot problems, read error messages, and ask for help.
 img: broken.jpg
 caption: Don't let your tagset end up like this.
 ---

@@ -1,7 +1,7 @@
 import * as R from "ramda";
 import {commonLength} from "../utils/strings";
 import {filterMapArray, filterMapObject} from "../utils/objects";
-import {IconName} from "../components/Icon/names";
+import {iconNames, IconName} from "../components/Icon/names";
 import {Node} from "@markdoc/markdoc";
 import {MdSrc} from "../markdown/markdown";
 
@@ -19,6 +19,7 @@ export type PageFrontMatter = {
   stub?: boolean;
   redirects?: PageId[];
   childOrder?: string[];
+  summary?: string;
 };
 
 export type ParsedPage = {
@@ -29,6 +30,8 @@ export type ParsedPage = {
 export type PageInfo = {
   title: string;
   stub?: boolean;
+  summary?: string;
+  icon?: IconName;
   children?: PageId[];
 };
 
@@ -108,6 +111,8 @@ export function buildPageIndex(parsedPages: Record<PageId, ParsedPage>): Record<
       return {
         title: parsedPage.front.title ?? logicalPathTail ?? "untitled",
         stub: parsedPage.front.stub,
+        summary: parsedPage.front.summary,
+        icon: iconNames.find(name => name == parsedPage.front.icon),
         children: getPageChildren(parsedPages, pageId),
       };
     }

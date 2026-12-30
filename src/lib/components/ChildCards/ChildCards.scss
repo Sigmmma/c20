@@ -1,0 +1,47 @@
+@use "../../../assets/constants";
+
+.child-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  gap: var(--padding-md);
+  list-style: none;
+  padding: 0;
+
+  .card {
+    display: flex;
+    gap: var(--padding-md);
+    height: 100%;
+    color: var(--fg);
+    font-size: constants.$font-size;
+
+    &:hover {
+      border-color: var(--fg-link);
+      text-decoration: none;
+    }
+  }
+
+  .feather {
+    flex-shrink: 0;
+    margin-top: 0.2em;
+    color: var(--fg-link);
+  }
+
+  .card-title {
+    font-family: constants.$font-family-headers;
+    font-size: 1.3em;
+    color: var(--fg-link);
+  }
+
+  .start-here {
+    grid-column: 1 / -1;
+
+    .card {
+      background: rgba(constants.$logo-color, 0.2);
+      font-size: constants.$font-size-article;
+    }
+
+    .card-title {
+      font-size: 1.6em;
+    }
+  }
+}

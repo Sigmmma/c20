@@ -1,5 +1,7 @@
 ---
 title: Blam! engine
+icon: cpu
+summary: "Bungie's engine behind all of the Halo games, and how it changed over time."
 keywords:
   - blam
   - build

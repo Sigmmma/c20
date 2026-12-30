@@ -1,5 +1,7 @@
 ---
 title: Developer console
+icon: terminal
+summary: Test and debug your content by running commands in-game.
 img: prompt.jpg
 caption: The console prompt open with a command entered
 keywords:

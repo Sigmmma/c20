@@ -1,5 +1,7 @@
 ---
 title: Source data
+icon: folder
+summary: The models, textures, and scripts you create before turning them into tags.
 keywords:
   - uncompiled
   - data

@@ -1,5 +1,7 @@
 ---
 title: Mod tools
+icon: tool
+summary: The official editing kits for each game, and what each tool in them does.
 redirects:
   - /general/using-custom-content-paths
 childOrder:

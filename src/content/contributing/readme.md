@@ -138,6 +138,11 @@ thanks:
   PersonName: Explaining how actors work
   "Person Name": Writing this guide
 
+# A short description and icon for this page, shown where its parent page lists
+# its child pages as cards. Icons are from https://feathericons.com.
+summary: How to create a biped from scratch.
+icon: user
+
 # If provided, child pages of this one will be ordered as follows in the
 # navigation tree. Otherwise child pages are ordered alphabetically by their
 # slug (last part of their URL). Manually-ordered pages always appear first.
@@ -499,7 +504,7 @@ These features are only used for a few specific cases:
 * Create a block of color with a hex code using `{% color "#FF56B9" /%}`. [Used here](~hard-coded-data#multiplayer-armor-colors).
 * The [scale page](~scale) uses `{% unitConverter /%}`.
 * You can comment out some markdown by surrounding it with `{% comment %}..{% /comment %}`.
-* A list of child pages can be created with `{% childList /%}`.
+* A list of child pages can be created with `{% childList /%}`, or `{% childCards /%}` to show each page's `icon` and `summary` from its metadata.
 
 # Appendix
 ## Struct definitions
