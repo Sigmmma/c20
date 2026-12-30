@@ -29,7 +29,7 @@ The [general information](~general) section covers tools and concepts which are 
 {% guideList type="newest" limit=5 /%}
 
 # Help improve c20
-**This website is always a work in progress!** Plenty of our pages are incomplete, so if you spot a mistake or know something we don't, please [contribute](~contributing). You can also [chat with us on Discord](DISCORD_URL).
+**This website is always a work in progress!** Plenty of our pages are incomplete, so if you spot a mistake or know something we don't, please [contribute](~contributing). [Your first edit](~contributing/first-edit) only takes a few minutes. You can also [chat with us on Discord](DISCORD_URL).
 
 # About c20
 {% figure src="343.jpg" %}

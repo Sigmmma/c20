@@ -26,6 +26,8 @@ Tips for organization:
 
 Any `src/content/*/todo.md` file or `src/content/*/todo` folder is git-ignored and can be used to mock out page structures and keep notes for later writing.
 
+Many of these rules are checked automatically when you open a pull request. You can check your pages before then with `npm run check`.
+
 # Creating the page
 Firstly, a page requires a `readme.md` file for its body content and metadata. This file must exist somewhere under `src/content`. The folder names within must follow the URL naming convention, which is lowercase only without any special characters and only separating words with `-` or `_`. For example:
 

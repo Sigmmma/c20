@@ -8,7 +8,8 @@
     "dev": "gulp dev",
     "build": "gulp",
     "server": "gulp server",
-    "static": "gulp static"
+    "static": "gulp static",
+    "check": "ts-node src/utility_scripts/check_content.ts"
   },
   "files": [
     "dist"

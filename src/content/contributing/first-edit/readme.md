@@ -23,7 +23,9 @@ Fixing a typo from start to finish. There's no sound, so you're not missing anyt
 1. Tell us what you changed and how you know it's correct, then click **Create pull request** again to send it.
 
 # What happens next
-An editor will review your pull request and might reply with questions or suggestions. GitHub will email you when they do, and you can reply on the pull request's page.
+GitHub first runs some automatic checks, like whether every image on the page exists. If one fails it will point to the line with the problem, and you can ask us if you're not sure how to fix it.
+
+An editor will then review your pull request and might reply with questions or suggestions. GitHub will email you when they do, and you can reply on the pull request's page.
 
 Once it's approved, an editor will _merge_ it. The wiki then rebuilds itself and your change goes live. Congratulations, you're a c20 contributor!
 
