@@ -36,6 +36,7 @@
     "highlight.js": "^11.13.0",
     "js-yaml": "^4.3.3",
     "minisearch": "^7.3.0",
+    "playwright-core": "^1.66.1",
     "preact": "^10.29.8",
     "preact-render-to-string": "^6.8.4",
     "ramda": "^0.31.3",
