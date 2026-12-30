@@ -1,5 +1,7 @@
 ---
 title: Intro to Halo modding
+icon: compass
+summary: What tags and maps are, how the tools fit together, and what to expect as a new modder.
 keywords:
   - introduction
   - getting started

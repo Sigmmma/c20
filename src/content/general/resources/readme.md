@@ -1,5 +1,7 @@
 ---
 title: Resources
+icon: download
+summary: Extra downloads and links which are useful for modding.
 keywords:
  - resources
 thanks:
