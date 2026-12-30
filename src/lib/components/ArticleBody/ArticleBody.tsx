@@ -46,7 +46,9 @@ export default function ArticleBody(props: ArticleProps) {
         <div className="title-line">
           <h1 className="page-title">{addBreaks(props.front.title, <wbr/>)}</h1>
           <div className="title-extra">
-            <a href={editPageUrl} title={localize("edit")}><Icon name="edit"/></a>
+            {editPageUrl &&
+              <a href={editPageUrl} title={localize("edit")}><Icon name="edit"/></a>
+            }
             <a href={newIssueUrl} title={localize("reportWiki")}><Icon name="flag"/></a>
           </div>
         </div>
