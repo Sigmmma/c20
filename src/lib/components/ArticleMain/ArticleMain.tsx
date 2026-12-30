@@ -46,6 +46,7 @@ export default function ArticleMain(props: ArticleMainProps) {
           </Expander>
         }
         <ArticleBody
+          pageId={props.pageId}
           front={props.front}
           content={props.content}
         />

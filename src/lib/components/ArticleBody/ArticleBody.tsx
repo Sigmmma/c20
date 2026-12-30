@@ -6,7 +6,7 @@ import InfoBox from "../InfoBox/InfoBox";
 import Md from "../Md/Md";
 import ThanksList from "./ThanksList";
 import {RenderableTreeNode} from "@markdoc/markdoc";
-import {PageFrontMatter} from "../../content/pages";
+import {PageFrontMatter, PageId} from "../../content/pages";
 import Alert from "../Alert/Alert";
 
 const localizations = {
@@ -29,12 +29,14 @@ const localizations = {
 };
 
 export interface ArticleProps {
+  pageId: PageId;
   front: PageFrontMatter;
   content: RenderableTreeNode | undefined;
 }
 
 export default function ArticleBody(props: ArticleProps) {
   const {localize} = useLocalize(localizations);
+  const editUrl = `${REPO_URL}/edit/master/src/content${props.pageId.replace(/\/$/, "")}/readme.md`;
   const newIssueUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent("[" + props.front.title + "] - <Your issue here>")}&body=${encodeURIComponent("<!---" + localize("issue") + "-->")}`;
 
   return (
@@ -43,7 +45,7 @@ export default function ArticleBody(props: ArticleProps) {
         <div className="title-line">
           <h1 className="page-title">{addBreaks(props.front.title, <wbr/>)}</h1>
           <div className="title-extra">
-            <a href={`#`} title={localize("edit")}><Icon name="edit"/></a>
+            <a href={editUrl} title={localize("edit")}><Icon name="edit"/></a>
             <a href={newIssueUrl} title={localize("reportWiki")}><Icon name="flag"/></a>
           </div>
         </div>
