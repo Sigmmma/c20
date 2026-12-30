@@ -1,5 +1,6 @@
 ---
 title: Halo 4
+cover: cover.jpg
 keywords:
   - h4
   - halo

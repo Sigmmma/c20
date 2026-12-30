@@ -1,5 +1,6 @@
 ---
 title: H2 PRT Guide
+published: 2024-06-21
 keywords:
   - PRT
   - Precomputed Radiance Transfer

@@ -1,5 +1,7 @@
 ---
 title: Level creation
+published: 2021-06-18
+featured: true
 about: guide
 img: tutorial.jpg
 caption: The custom tutorial level.

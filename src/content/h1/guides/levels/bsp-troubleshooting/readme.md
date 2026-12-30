@@ -1,5 +1,6 @@
 ---
 title: BSP troubleshooting
+published: 2021-08-09
 about: guide
 thanks:
   Hari: Reverse engineering the cause of T-junction warnings

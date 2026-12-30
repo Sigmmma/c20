@@ -1,5 +1,6 @@
 ---
 title: Halo 1
+cover: cover.jpg
 keywords:
   - h1
   - halo

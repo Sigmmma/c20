@@ -1,3 +1,4 @@
+import {guideListTypes} from "../components/GuideList/GuideList";
 import {Tag, type Schema} from "@markdoc/markdoc";
 import {iconNames} from "../components/Icon/names";
 import {onlyTypes} from "../components/RelatedHsc/RelatedHsc";
@@ -238,6 +239,30 @@ const tags: Record<string, Schema> = {
         default: undefined,
         matches: [...iconNames],
       }
+    }
+  },
+  gameCards: {
+    render: "GameCards",
+    selfClosing: true,
+    attributes: {
+      games: {
+        type: Array,
+        required: true,
+      },
+    }
+  },
+  guideList: {
+    render: "GuideList",
+    selfClosing: true,
+    attributes: {
+      type: {
+        type: String,
+        required: true,
+        matches: [...guideListTypes],
+      },
+      limit: {
+        type: Number,
+      },
     }
   },
 };

@@ -1,5 +1,6 @@
 ---
 title: H3ODST Firefight setup
+published: 2022-03-19
 keywords:
   - firefight
   - survival

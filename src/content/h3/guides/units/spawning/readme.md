@@ -1,5 +1,6 @@
 ---
 title: AI spawning guide
+published: 2026-10-13
 about: guide
 img: spawnedin.jpg
 caption: A squad of 3 marines spawned on a single starting point

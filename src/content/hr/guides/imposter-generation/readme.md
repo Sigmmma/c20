@@ -1,5 +1,6 @@
 ---
 title: Imposter generation
+published: 2023-03-26
 keywords:
   - reach
   - imposter

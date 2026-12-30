@@ -1,5 +1,6 @@
 ---
 title: H3 ODST level progression guide
+published: 2024-05-24
 keywords:
   - campaign
   - level progression

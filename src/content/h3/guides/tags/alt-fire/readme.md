@@ -1,5 +1,6 @@
 ---
 title: Weapon alternate fire
+published: 2025-11-12
 img: pp_glow.jpg
 caption: An overcharge alternate fire
 keywords:

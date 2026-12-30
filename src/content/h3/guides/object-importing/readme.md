@@ -1,5 +1,7 @@
 ---
 title: H3 object importing hub
+published: 2022-05-11
+featured: true
 keywords:
   - modeling
   - exporter

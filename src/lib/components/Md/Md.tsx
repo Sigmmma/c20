@@ -18,6 +18,8 @@ import Color from "../Color/Color";
 import ChildList from "../ChildList/ChildList";
 import Tabs from "../Tabs/Tabs";
 import InfoBox from "../InfoBox/InfoBox";
+import GameCards from "../GameCards/GameCards";
+import GuideList from "../GuideList/GuideList";
 
 //preact works as a ReactShape
 const react = {createElement, Fragment} as any;
@@ -64,6 +66,8 @@ export default function Md(props: MdProps) {
     ChildList,
     Tabs,
     InfoBox,
+    GameCards,
+    GuideList,
     Hidden: () => null,
   };
 

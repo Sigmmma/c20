@@ -1,5 +1,6 @@
 ---
 title: H4 Vehicle Airprobe Usage
+published: 2023-06-28
 keywords:
   - airprobe
   - air probe

@@ -1,5 +1,6 @@
 ---
 title: Playing audio and dialog
+published: 2026-11-09
 keywords:
   - animation
   - cinematics

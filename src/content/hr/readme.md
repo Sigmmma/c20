@@ -1,5 +1,6 @@
 ---
 title: Halo Reach
+cover: cover.jpg
 keywords:
   - hr
   - halo

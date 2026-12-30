@@ -1,5 +1,6 @@
 ---
 title: H3 Blender level guide - Beginner
+published: 2021-03-13
 keywords:
   - modeling
   - exporter
