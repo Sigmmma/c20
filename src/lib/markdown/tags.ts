@@ -42,6 +42,9 @@ const tags: Record<string, Schema> = {
         type: String,
         required: true,
       },
+      srcLight: {
+        type: String,
+      },
       inline: {
         type: Boolean,
       },
