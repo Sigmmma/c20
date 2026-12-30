@@ -50,12 +50,9 @@ We expect that you'll be able to:
 # Editor guides
 You won't need any of these for a small edit. They cover how the more complex parts of the wiki work:
 
-* [Writing a page](~contributing/writing-pages): Where files go, our writing style, headings, and links.
-  * [Page metadata](~contributing/writing-pages/page-metadata): Titles, info boxes, search keywords, credits, and redirects.
+* [Writing a page](~contributing/writing-pages): Where files go, page metadata, our writing style, headings, and links.
 * [Page features](~contributing/page-features): Images, videos, alerts, diagrams, code, and basic tables.
-* [Structured data](~contributing/structured-data): How we store things like tag layouts and script functions.
-  * [Data tables](~contributing/structured-data/data-tables): Generating tables from YAML files.
-  * [Struct tables](~contributing/structured-data/struct-tables): Documenting tags and other binary formats.
+* [Structured data](~contributing/structured-data): How we store things like tag layouts and script functions, and show them in tables.
 
 # Contributors
 The primary maintainer of c20 is Conscars, with technical and content contributions from num0005, General-101, Krevil, gbMichelle, Mimickal (Donut), and [more](https://github.com/Sigmmma/c20/graphs/contributors). Much of the information on this site comes from the dedicated community of modders who have shared their knowledge in documents, forum posts, tutorials, and chats. Where known, we have included these acknowledgements on each page. We also extend a thanks to the developers involved in Halo over the years, including Bungie, Gearbox Software, Hired Gun, Certain Affinity, Saber Interactive, and 343 Industries/Halo Studios.

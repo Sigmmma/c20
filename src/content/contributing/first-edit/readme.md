@@ -17,7 +17,7 @@ Fixing a typo from start to finish. There's no sound, so you're not missing anyt
 # Making the edit
 1. Click the **edit button** next to the title of the page you want to change. GitHub will ask you to sign in, or to create an account if you don't have one (it's free).
 1. Click **Fork this repository**. A _fork_ is your own copy of the wiki's files, and you only need to create it once.
-1. Make your change. Pages are written in [Markdown](https://www.markdownguide.org/basic-syntax), which you may be familiar with from Discord or Reddit. The section between the two `---` lines at the top is the page's [metadata](~contributing/writing-pages/page-metadata), which you can usually leave alone.
+1. Make your change. Pages are written in [Markdown](https://www.markdownguide.org/basic-syntax), which you may be familiar with from Discord or Reddit. The section between the two `---` lines at the top is the page's [metadata](~contributing/writing-pages#page-metadata), which you can usually leave alone.
 1. Click **Commit changes...**, write a few words describing what you changed, then click **Propose changes**.
 1. GitHub now shows you what's different. If it looks right, click **Create pull request**. A _pull request_ is how you ask us to add your change to the wiki.
 1. Tell us what you changed and how you know it's correct, then click **Create pull request** again to send it.

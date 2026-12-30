@@ -152,7 +152,7 @@ Medium sized tables or those that require multiple lines per cell can use [Markd
 {% /table %}
 ```
 
-For large tables, or ones which need to stay in sync with other data, use a [data table](~contributing/structured-data/data-tables) instead.
+For large tables, or ones which need to stay in sync with other data, use a [data table](~contributing/structured-data#data-tables) instead.
 
 # Misc. features
 These features are only used for a few specific cases:
