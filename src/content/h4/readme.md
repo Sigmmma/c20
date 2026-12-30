@@ -1,5 +1,6 @@
 ---
 title: Halo 4
+cover: cover.webp
 keywords:
   - h4
   - halo

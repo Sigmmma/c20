@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 // SPOOPY BUG: do not reorder the next two lines!!!!!
 import renderPage from "./lib/render";
-import {buildPageIndex, pageIdToLogical, type PageIndex, PageId, ParsedPage} from "./lib/content/pages";
+import {buildPageIndex, warnUnpublishedGuides, pageIdToLogical, type PageIndex, PageId, ParsedPage} from "./lib/content/pages";
 import {loadYamlTree} from "./lib/utils/files";
 import {buildSearchIndexJson, SearchDoc} from "./lib/search";
 import buildResources from "./lib/resources";
@@ -22,6 +22,7 @@ export default async function buildContent(buildOpts: BuildOpts) {
   const data = loadStructuredData();
   const parsedPages = loadParsedPages(buildOpts.contentDir);
   const pageIndex = buildPageIndex(await parsedPages);
+  warnUnpublishedGuides(pageIndex);
 
   await Promise.all([
     buildResources(Object.keys(await parsedPages), buildOpts),

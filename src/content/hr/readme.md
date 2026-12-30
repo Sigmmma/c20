@@ -1,5 +1,6 @@
 ---
 title: Halo Reach
+cover: cover.webp
 keywords:
   - hr
   - halo
