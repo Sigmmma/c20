@@ -8,6 +8,7 @@ import ThanksList from "./ThanksList";
 import {RenderableTreeNode} from "@markdoc/markdoc";
 import {PageFrontMatter} from "../../content/pages";
 import Alert from "../Alert/Alert";
+import { useCtx } from "../Ctx/Ctx";
 
 const localizations = {
   edit: {
@@ -34,7 +35,9 @@ export interface ArticleProps {
 }
 
 export default function ArticleBody(props: ArticleProps) {
+  const ctx = useCtx();
   const {localize} = useLocalize(localizations);
+  const editPageUrl = ctx ? `${REPO_URL}/edit/master/src/content${ctx.pageId}/readme.md` : undefined;
   const newIssueUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent("[" + props.front.title + "] - <Your issue here>")}&body=${encodeURIComponent("<!---" + localize("issue") + "-->")}`;
 
   return (
@@ -43,7 +46,7 @@ export default function ArticleBody(props: ArticleProps) {
         <div className="title-line">
           <h1 className="page-title">{addBreaks(props.front.title, <wbr/>)}</h1>
           <div className="title-extra">
-            <a href={`#`} title={localize("edit")}><Icon name="edit"/></a>
+            <a href={editPageUrl} title={localize("edit")}><Icon name="edit"/></a>
             <a href={newIssueUrl} title={localize("reportWiki")}><Icon name="flag"/></a>
           </div>
         </div>
