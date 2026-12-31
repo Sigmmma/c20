@@ -63,8 +63,17 @@ export default function runServer(onDemand: boolean) {
       res.header("Content-Type", "application/json; charset=UTF-8");
       res.send(json);
     });
+
+    app.get("/assets/page-index.json", async (req, res, next) => {
+      console.log("Building page index");
+      const parsedPages = await loadParsedPages(buildOpts.contentDir);
+      const pageIndex = buildPageIndex(parsedPages);
+      const json = JSON.stringify(pageIndex);
+      res.header("Content-Type", "application/json; charset=UTF-8");
+      res.send(json);
+    });
     
-    app.use(async (req, res, next) => {
+    app.get(/^(?:\/[^\/\.]+)*\/?$/, async (req, res, next) => {
       const pageId = req.path === "/" ? "/" : `${req.path.endsWith("/") ? req.path.replace(/\/+$/, "") : req.path}`;
       
       console.log(`Rendering ${pageId}`);
