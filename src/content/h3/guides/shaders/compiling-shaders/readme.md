@@ -4,8 +4,10 @@ keywords:
   - shaders
   - templates
   - HLSL
+  - generate
 thanks:
   num0005: Writing this page.
+  odchylanie_uderzenia: Adding templation generation information
 ---
 Halo 3 has a flexible shader system based on automatically generated templates. Usually as a map maker you can ignore the technical details of it.
 
@@ -20,8 +22,14 @@ To solve this issue you can periodically regenerate the shader templates so all 
 Steps
 1. Open a command line in the H3EK directory.
 2. Run `tool dump-render-method-options` - this will loop through all the shader tag files and record what templates they use. Wait for the command to complete.
-3. Run `tool generate-templates win shaders\<shader-tag-type>` for all shader types you want to regenerate. You can see a full list of shader types and how many templates exist for each in the output of the previous command but for typical shader usage re-generating `shaders\shader`, `shaders\particle`, `shaders\halogram` and `shaders\decal` should be sufficient.
+3. Run `tool generate-templates win shaders\<shader-tag-type>` for all shader types you want to regenerate. You can see a full list of shader types and how many templates exist for each in the output of the previous command but for typical shader usage re-generating `shader`, `particle`, `halogram` and `decal` should be sufficient.
 4. Sit back and wait, if you have enough cores you might want to run the commands to re-generate each type of shader in parallel. Shader template generation should be done in ~30-60 minutes.
+
+Alternatively if you only desire a specific template to be regenerated and know the method definition and template name
+1. Open a command line in the H3EK directory.
+2. Run `tool generate-specified-template win shaders\<shader-tag-type> <template-name>` with the template being the individual shader template. Holding the {% key "Alt" /%} while opening a shader tag will open an alternate view that will display the template being used and it's name.
+
+More information can be found on the [tool page](~h3-tool#generate-shared-shaders).
 
 # Shader compiler fix
 The latest H3EK update fixed most shader compiler issues but a few old commands might still require the shader compiler fix. These commands are for the most part not useful for modders.

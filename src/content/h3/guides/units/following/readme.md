@@ -22,7 +22,7 @@ After you have set up your squad within sapien, scroll down to the AI section an
 Open your new objective and assign it a default zone, give it a name you will recognize later and click `Add` to create a new task
 ![View of the objective window](taskmake.jpg "Objectives are composed of tasks")
 
-Clicking on the task will allow you to edit properties such as its name and allow clicking areas to assign them to this task
+Clicking on the task will allow you to edit properties such as its name and allow **clicking areas in the game window** to assign them to this task
 ![Window view of the task and its assigned areas](tasksetup.jpg "Tasks are composed of areas")
 
 # The Task

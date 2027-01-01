@@ -10,6 +10,9 @@ keywords:
   - animations
   - device
   - device machine
+childOrder:
+  - object-file-directories
+  - blender-object-importing
 thanks:
   PepperMan: Writing this page.
 ---
